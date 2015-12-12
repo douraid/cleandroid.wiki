@@ -12,4 +12,8 @@ All kinds of contributions are welcome! You can support the Cleandroid project b
 
 **Using it:** Using Cleandroid will help to increase the framework popularity and to enlarge the users community!
 
-**Find and report Bugs:** 
+**Find and report Bugs:** While using Cleandroid, you may encounter some bugs or unexpected behaviour, in this case, please report it in the issues section with a fluent description
+
+**Clean the Cleandroid:** You can use your coding skills to correct the bugs reported in the issues section. Please make sure that you pulled the latest version of Cleandroid before making any commit request.
+
+**Suggest new modules/features:** We believe that you are creative! Please do not hesitate to share your ideas with us to improve Cleandroid! 
