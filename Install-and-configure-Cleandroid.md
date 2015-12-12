@@ -1,4 +1,4 @@
-# **Cleandroid quickstart**
+# **Install and configure Cleandroid**
 
 ### **Installing Cleandroid**
 
