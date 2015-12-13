@@ -83,3 +83,15 @@ The Validator class allows also to validate a JavaBean object, to do this you'll
 
         // getters and setters
     }
+
+Once you've got a car object to validate, use the Validator.validateBean(Object bean) method as the following:
+
+    ConstraintSetCollection csCollection = Validator.validateViews(name,age);
+    if(csCollection.isValid()){
+        //... do something
+    }
+    else {
+        List<String> errorMessages = ccCollection.getAllMessages();
+        // show alerts...
+    }
+
