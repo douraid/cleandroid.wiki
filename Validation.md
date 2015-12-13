@@ -57,3 +57,29 @@ To validate multiple views, just use the validateViews(View...views) method inst
         }
 
     }
+
+If you would like to get the ConstraintSet object for a specefic view, call the getViewConstraintSet(View view) method as the following example:
+
+    ConstraintSet nameCS = csCollection.getViewConstraintSet(name);
+
+### POJOs (JavaBeans) validation
+
+The Validator class allows also to validate a JavaBean object, to do this you'll need to annotate the JavaBean class fields with the constraints' annotations as shown in the following example:
+
+    import org.cleandroid.validation.annotation.*;
+    
+    public class Car{
+
+        @NotBlank
+        private String color;
+        
+        @NotBlank
+        @Choice(choices={"Mercedes Benz", "Volkswagen", "BMW"}
+        private String choice;
+
+        @NotBlank
+        @GreaterThanOrEqual(value=4)
+        private int horsePower;
+
+        // getters and setters
+    }
