@@ -135,3 +135,8 @@ import java.lang.annotation.Annotation;
         }
 
     }
+
+Finally, you'll need to register your validator, before using it, through the Validator.registerValidator(Class<? extends Annotation> annotationClass, Class<? extends CleandroidValidator> validatorClass) method:
+
+    Validator.register(YourAnnotation.class, YourValidator.class);
+
