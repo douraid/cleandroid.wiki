@@ -86,7 +86,9 @@ The Validator class allows also to validate a JavaBean object, to do this you'll
 
 Once you've got a car object to validate, use the Validator.validateBean(Object bean) method as the following:
 
-    ConstraintSetCollection csCollection = Validator.validateViews(name,age);
+    Car car = new Car();
+    //Set some values...
+    ConstraintSetCollection csCollection = Validator.validateBean(car);
     if(csCollection.isValid()){
         //... do something
     }
@@ -94,4 +96,8 @@ Once you've got a car object to validate, use the Validator.validateBean(Object 
         List<String> errorMessages = ccCollection.getAllMessages();
         // show alerts...
     }
+
+If you would like to get the ConstraintSet object for a specefic field/property, call the getPropertyConstraintSet(String propertyName) method as the following example:
+
+    ConstraintSet horsePowerCS = ccCollection.getPropertyConstraintSet("horsePower");
 
