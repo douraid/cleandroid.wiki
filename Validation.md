@@ -12,7 +12,15 @@ to validate an android view, such as an EditText, you should declare it as a fie
 
         @OnClick(R.id.payBtn)
         public void pay(){
- 
+             Validator validator = new Validator(this);
+             ConstraintSet ccConstraints = validator.validateView(creditCardNumber);
+             if(ccConstraints.isValid()){
+                 //... do something
+             }
+             else {
+                List<String> errorMessages = ccConstraints.getAllMessages();
+                // show alerts...
+             }
         }
 
     }
