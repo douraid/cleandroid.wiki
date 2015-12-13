@@ -101,3 +101,37 @@ If you would like to get the ConstraintSet object for a specefic field/property,
 
     ConstraintSet horsePowerCS = ccCollection.getPropertyConstraintSet("horsePower");
 
+###Creating your custom validator
+Cleandroid validation engine is extensible! Yes you can create your own validator in a simple manner. First of all, you will need to create a specefic annotation as a constraint for your validator, next you'll need to create your validator class which must implements the CleandroidValidator interface and override its methods. Let's follow the NotBlank validator example:
+
+The @NotBlank annotation:
+
+    @Target(ElementType.FIELD)
+    @Retention(RetentionPolicy.RUNTIME)
+    public @interface NotBlank {
+        public String message() default "This field cannot be left blank";
+    }
+
+The NotBlankValidator class:
+
+import org.cleandroid.validation.CleandroidValidator;
+import org.cleandroid.validation.annotation.NotBlank;
+
+import java.lang.annotation.Annotation;
+
+    public class NotBlankValidator implements CleandroidValidator {
+
+        private NotBlank constraint;
+	
+        @Override
+        public boolean isValid(Object value, Annotation constraint) {
+            this.constraint = (NotBlank) constraint;
+            return !String.valueOf(value).trim().isEmpty();
+        }
+
+        @Override
+        public String getErrorMessage() {
+            return this.constraint.message();
+        }
+
+    }
