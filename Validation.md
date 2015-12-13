@@ -3,12 +3,20 @@ Cleandroid provides a powerful validation component that you can use to validate
 ###Views validation
 to validate an android view, such as an EditText, you should declare it as a field in your activity and annotate it with one or more constraint annotation, take a look at the following example:
 
+    import org.cleandroid.validation.*;
+    import org.cleandroid.validation.annotation.*;
+    //....
     public class MyActivity extends Activity{
         
-        @NotBank
-        @CreditCard
-        @View(R.id.ccNumber)
-        EditText creditCardNumber;
+        @NotBank(message="Please type your name")
+        @View(R.id.edName)
+        private String name;
+
+        @Range(min=18,max=99, message="Your age must be between 18 and 99")
+        @View(R.id.edAge)
+        private int age;
+        
+        
 
         @OnClick(R.id.payBtn)
         public void pay(){
@@ -25,5 +33,27 @@ to validate an android view, such as an EditText, you should declare it as a fie
 
     }
 
+When you validate a single view using validateView() method, you will get in return a ConstraintSet object, which contains the isValid() method, this latter will return true if the view value passes all the constraints checks, otherwise it will return false. The getAllMessages() method returns a List of string containing the invalidated constraints messages.
 
-  
+*Validating multiple views*
+To validate multiple views, just use the validateViews(View...views) method instead:
+
+      @NotBank(message="Please type your credit card number")
+        @CreditCard(message="Please enter a valid credit card number")
+        @View(R.id.ccNumber)
+        EditText creditCardNumber;
+
+        @OnClick(R.id.payBtn)
+        public void pay(){
+             Validator validator = new Validator(this);
+             ConstraintSetCollection csCollection = Validator.validateViews(name,age);
+             if(csCollection.isValid()){
+                 //... do something
+             }
+             else {
+                List<String> errorMessages = ccCollection.getAllMessages();
+                // show alerts...
+             }
+        }
+
+    }
